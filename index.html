@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kính Vạn Hoa — Nguyễn Nhật Ánh | Văn học hiện đại TP.HCM</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=5">
+</head>
+<body>
+  <div id="viewport" role="application" aria-label="Bài thuyết trình tương tác Kính Vạn Hoa - Nguyễn Nhật Ánh">
+    <!-- =========================================================
+         SÂN KHẤU LOGIC CỐ ĐỊNH 1920x1080 (TỶ LỆ 16:9 CHUẨN TIVI LỚP HỌC)
+         ========================================================= -->
+    <div id="stage">
+      <div class="paper-grain" aria-hidden="true"></div>
+
+      <!-- =======================================================
+           PERSISTENT MORPH LAYER (LỚP PHẦN TỬ DÙNG CHUNG XUYÊN SUỐT)
+           ======================================================= -->
+      <div id="morph-layer" aria-hidden="true">
+        <div id="morph-glow-a" class="morph-glow"><span class="glow-breath"></span></div>
+        <div id="morph-glow-b" class="morph-glow"><span class="glow-breath glow-breath-alt"></span></div>
+
+        <!-- Lăng kính vạn hoa SVG xoay chậm thanh lịch & di chuyển Morph -->
+        <div id="morph-prism" class="morph-prism">
+          <svg viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg" class="prism-svg">
+            <g class="prism-ambient-rotator">
+              <g class="prism-outer-ring">
+                <polygon points="200,16 330,70 384,200 330,330 200,384 70,330 16,200 70,70"
+                  stroke="#D68627" stroke-width="1.35" stroke-opacity="0.48" fill="#D68627" fill-opacity="0.035"/>
+                <polygon points="200,40 313,87 360,200 313,313 200,360 87,313 40,200 87,87"
+                  stroke="#B5473A" stroke-width="1.15" stroke-opacity="0.36" fill="none"
+                  transform="rotate(22.5 200 200)"/>
+              </g>
+              <g class="prism-facets">
+                <polygon points="200,200 200,36 272,82" fill="#D68627" fill-opacity="0.14"/>
+                <polygon points="200,200 272,82 364,200" fill="#B5473A" fill-opacity="0.09"/>
+                <polygon points="200,200 364,200 272,318" fill="#D68627" fill-opacity="0.11"/>
+                <polygon points="200,200 272,318 200,364" fill="#161E24" fill-opacity="0.06"/>
+                <polygon points="200,200 200,364 128,318" fill="#B5473A" fill-opacity="0.12"/>
+                <polygon points="200,200 128,318 36,200" fill="#D68627" fill-opacity="0.09"/>
+                <polygon points="200,200 36,200 128,82" fill="#161E24" fill-opacity="0.05"/>
+                <polygon points="200,200 128,82 200,36" fill="#B5473A" fill-opacity="0.10"/>
+                <line x1="200" y1="16" x2="200" y2="384" stroke="#161E24" stroke-width="0.85" stroke-opacity="0.16"/>
+                <line x1="16" y1="200" x2="384" y2="200" stroke="#161E24" stroke-width="0.85" stroke-opacity="0.16"/>
+                <line x1="70" y1="70" x2="330" y2="330" stroke="#D68627" stroke-width="0.9" stroke-opacity="0.28"/>
+                <line x1="330" y1="70" x2="70" y2="330" stroke="#B5473A" stroke-width="0.9" stroke-opacity="0.24"/>
+              </g>
+              <g class="prism-core">
+                <polygon points="200,118 258,142 282,200 258,258 200,282 142,258 118,200 142,142"
+                  fill="#FBF7EE" fill-opacity="0.54" stroke="#D68627" stroke-width="1.25" stroke-opacity="0.52"/>
+                <polygon points="200,154 232,168 246,200 232,232 200,246 168,232 154,200 168,168"
+                  fill="#B5473A" fill-opacity="0.14" stroke="#B5473A" stroke-width="1.05" stroke-opacity="0.42"/>
+                <circle cx="200" cy="200" r="12" fill="#D68627" fill-opacity="0.30" stroke="#161E24" stroke-width="0.95" stroke-opacity="0.22"/>
+              </g>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Lớp giấy nền kép lưu trữ phía sau bìa sách Slide 4 -->
+        <div id="morph-book-backsheet" class="morph-book-backsheet"></div>
+
+        <!-- Khung ảnh Hero bản in triển lãm -->
+        <figure id="morph-hero-frame" class="morph-hero-frame">
+          <div id="hero-media-wrap" class="hero-media-wrap">
+            <img id="hero-img-a" class="hero-img is-visible" alt="" decoding="async">
+            <img id="hero-img-b" class="hero-img" alt="" decoding="async">
+            <div id="hero-fallback" class="photo-fallback" aria-hidden="true">
+              <div class="fallback-pattern"></div>
+              <div class="fallback-badge">KÍNH VẠN HOA</div>
+              <p class="fallback-title"></p>
+            </div>
+          </div>
+          <figcaption id="morph-hero-caption" class="hero-caption"></figcaption>
+        </figure>
+
+        <!-- Tiêu đề đầu trang sách (Running Folio đậm nét chuẩn Tivi) -->
+        <div id="morph-section-folio" class="morph-section-folio">
+          <span id="folio-index" class="folio-index">01</span>
+          <span class="folio-rule"></span>
+          <span id="folio-label" class="folio-label">MỞ ĐẦU</span>
+        </div>
+      </div>
+
+      <!-- =======================================================
+           CÁC SLIDE NỘI DUNG (9 SLIDE • TUYỆT ĐỐI KHÔNG LỒNG .anim-item)
+           ======================================================= -->
+      <main id="slides-container">
+
+        <!-- =====================================================
+             SLIDE 1 — TRANG BÌA (BÌA SÁCH + COLLAGE CANVA CAO CẤP)
+             Hero Frame: x 1172..1788, y 148..908 (616x760)
+             ===================================================== -->
+        <section class="slide slide-1" data-slide="0" aria-label="Slide 1: Trang bìa">
+          <div class="slide-inner layout-cover">
+            <div class="cover-left">
+              <div class="cover-main">
+                <p class="cover-eyebrow anim-item" style="--stagger: 0;">
+                  BÀI THUYẾT TRÌNH NGỮ VĂN &nbsp;·&nbsp; VĂN HỌC HIỆN ĐẠI TP.HCM
+                </p>
+
+                <h1 class="cover-title anim-item" style="--stagger: 1;">
+                  Kính Vạn Hoa
+                </h1>
+
+                <div class="cover-rule anim-item" style="--stagger: 2;" aria-hidden="true">
+                  <span class="rule-bar"></span>
+                  <span class="rule-diamond"></span>
+                </div>
+
+                <p class="cover-subtitle anim-item" style="--stagger: 3;">
+                  Thế giới tuổi học trò Sài Gòn<br>
+                  qua ngòi bút <em class="author-nowrap">Nguyễn Nhật Ánh</em>
+                </p>
+
+                <p class="cover-imprint anim-item" style="--stagger: 4;">
+                  <span>TP. Hồ Chí Minh</span>
+                  <span class="imprint-dot" aria-hidden="true">·</span>
+                  <span>1995 – 2009</span>
+                  <span class="imprint-dot" aria-hidden="true">·</span>
+                  <span>54 tập truyện</span>
+                </p>
+              </div>
+
+              <!-- Chân trang colophon — chỉnh sửa tên nhóm & lớp tại đây -->
+              <footer class="cover-colophon anim-item" style="--stagger: 5;">
+                <div class="colophon-col">
+                  <span class="colophon-label">NHÓM THỰC HIỆN</span>
+                  <span class="colophon-value">Nhóm 06</span>
+                </div>
+                <div class="colophon-sep" aria-hidden="true"></div>
+                <div class="colophon-col">
+                  <span class="colophon-label">LỚP · MÔN</span>
+                  <span class="colophon-value">Lớp 12A3 &nbsp;·&nbsp; Môn GDĐP</span>
+                </div>
+              </footer>
+            </div>
+
+            <!-- Collage nghệ thuật & họa tiết Sài Gòn chuẩn toán học Bézier -->
+            <div class="cover-collage-layer" aria-hidden="true">
+              <div class="cover-botanical-wrap anim-item" style="--stagger: 4;">
+                <svg class="cover-botanical-svg" viewBox="0 0 220 260" fill="none">
+                  <defs>
+                    <radialGradient id="s1FrangipaniCore" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stop-color="#F7D87C"/>
+                      <stop offset="68%" stop-color="#D68627"/>
+                      <stop offset="100%" stop-color="#B5473A" stop-opacity="0.88"/>
+                    </radialGradient>
+                  </defs>
+                  <path class="sparkle-a" d="M44 46L47 56L57 59L47 62L44 72L41 62L31 59L41 56Z" fill="#D68627"/>
+                  <path class="sparkle-b" d="M186 206L188.2 212.5L194.5 214.5L188.2 216.5L186 223L183.8 216.5L177.5 214.5L183.8 212.5Z" fill="#B5473A"/>
+
+                  <!-- Toàn bộ cành + lá + nụ + hoa sứ chuẩn gốc cuống trên đường cong thân cành -->
+                  <g class="botanical-sway">
+                    <!-- Thân cành chính 2 đoạn Bézier liên tục: (18,242)->(118,122)->(154,78) dừng đúng đài hoa -->
+                    <path d="M18 242 Q66 168 118 122 Q142 101 154 78" stroke="#9B570B" stroke-width="1.5" stroke-linecap="round"/>
+
+                    <!-- Nhánh nụ mọc chính xác tại điểm (118, 122) trên thân cành -->
+                    <path d="M118 122 Q112 106 111 90" stroke="#9B570B" stroke-width="1.25" stroke-linecap="round"/>
+
+                    <!-- Lá 1 (lớn bên trái) gắn chính xác tại t=0.45 đoạn 1 -> (62, 181) -->
+                    <path d="M62 181 C41 164 36 140 48 122 C68 129 77 154 62 181 Z" stroke="#9B570B" stroke-width="1.25" fill="#D68627" fill-opacity="0.09"/>
+                    <path d="M61 178 Q54 156 51 134" stroke="#9B570B" stroke-width="0.9" stroke-opacity="0.55" stroke-linecap="round"/>
+
+                    <!-- Lá 2 (giữa bên phải) gắn chính xác tại t=0.80 đoạn 1 -> (97.4, 141.5) -->
+                    <path d="M97.4 141.5 C122 138 145 149 154 166 C132 174 108 163 97.4 141.5 Z" stroke="#9B570B" stroke-width="1.25" fill="#D68627" fill-opacity="0.09"/>
+                    <path d="M101 143.5 Q123 151 143 161" stroke="#9B570B" stroke-width="0.9" stroke-opacity="0.55" stroke-linecap="round"/>
+
+                    <!-- Lá 3 (trên bên phải) gắn chính xác tại t=0.45 đoạn 2 -> (137.2, 102.7) -->
+                    <path d="M137.2 102.7 C160 100 180 110 187 125 C168 131 147 121 137.2 102.7 Z" stroke="#9B570B" stroke-width="1.2" fill="#D68627" fill-opacity="0.08"/>
+                    <path d="M140 104.5 Q160 111 177 120" stroke="#9B570B" stroke-width="0.85" stroke-opacity="0.52" stroke-linecap="round"/>
+
+                    <!-- Nụ hoa sứ nhỏ: gân vàng uốn mềm nằm gọn hoàn toàn bên trong lòng nụ -->
+                    <path d="M111 90 C105 80 108 69 116 64 C122 71 119 82 111 90 Z" stroke="#9A3024" stroke-width="1.2" fill="#FFFDF8"/>
+                    <path d="M112.2 85.5 Q114 78.8 114.8 73" stroke="#D68627" stroke-width="0.95" stroke-linecap="round"/>
+
+                    <!-- Đài hoa nhỏ tiếp giáp gọn gàng giữa đầu cành (154, 78) và bông hoa -->
+                    <path d="M150 77 Q154 81 158 76" stroke="#9B570B" stroke-width="1.2" stroke-linecap="round"/>
+
+                    <!-- Bông hoa sứ 5 cánh xoay đồng tâm tuyệt đối 0° / 72° / 144° / 216° / 288° quanh (0,0) -->
+                    <g transform="translate(162 56)">
+                      <path d="M0,-3 C7,-7 10,-18 3.5,-24 C0.5,-26.5 -4,-24 -6,-18 C-8,-12 -4,-6 0,-3 Z" fill="#FFFDF8" stroke="#9A3024" stroke-width="1.2" transform="rotate(0)"/>
+                      <path d="M0,-3 C7,-7 10,-18 3.5,-24 C0.5,-26.5 -4,-24 -6,-18 C-8,-12 -4,-6 0,-3 Z" fill="#FFFDF8" stroke="#9A3024" stroke-width="1.2" transform="rotate(72)"/>
+                      <path d="M0,-3 C7,-7 10,-18 3.5,-24 C0.5,-26.5 -4,-24 -6,-18 C-8,-12 -4,-6 0,-3 Z" fill="#FFFDF8" stroke="#9A3024" stroke-width="1.2" transform="rotate(144)"/>
+                      <path d="M0,-3 C7,-7 10,-18 3.5,-24 C0.5,-26.5 -4,-24 -6,-18 C-8,-12 -4,-6 0,-3 Z" fill="#FFFDF8" stroke="#9A3024" stroke-width="1.2" transform="rotate(216)"/>
+                      <path d="M0,-3 C7,-7 10,-18 3.5,-24 C0.5,-26.5 -4,-24 -6,-18 C-8,-12 -4,-6 0,-3 Z" fill="#FFFDF8" stroke="#9A3024" stroke-width="1.2" transform="rotate(288)"/>
+                      <circle cx="0" cy="0" r="6.5" fill="url(#s1FrangipaniCore)"/>
+                      <circle cx="0" cy="0" r="2.2" fill="#FFFDF8" fill-opacity="0.72"/>
+                    </g>
+                  </g>
+                </svg>
+              </div>
+
+              <!-- Con dấu tròn đồng tâm chuẩn (70, 70) -->
+              <div class="cover-seal-wrap anim-item" style="--stagger: 5;">
+                <svg class="cover-rubber-seal" viewBox="0 0 140 140" fill="none">
+                  <defs>
+                    <path id="sealTopArc" d="M 27,70 A 43,43 0 1,1 113,70"/>
+                    <path id="sealBottomArc" d="M 21,70 A 49,49 0 0,0 119,70"/>
+                  </defs>
+                  <circle cx="70" cy="70" r="64" stroke="#9A3024" stroke-width="1.8" stroke-dasharray="4 3" fill="#FBF8F0" fill-opacity="0.92"/>
+                  <circle cx="70" cy="70" r="56" stroke="#9A3024" stroke-width="1.2"/>
+                  <circle cx="70" cy="70" r="35" stroke="#9B570B" stroke-width="1" stroke-opacity="0.65"/>
+                  <text fill="#9A3024" font-family="Be Vietnam Pro, sans-serif" font-size="10.8" font-weight="700" letter-spacing="2">
+                    <textPath href="#sealTopArc" startOffset="50%" text-anchor="middle">SÀI GÒN · 1995</textPath>
+                  </text>
+                  <text fill="#9A3024" font-family="Be Vietnam Pro, sans-serif" font-size="10.2" font-weight="700" letter-spacing="1.8">
+                    <textPath href="#sealBottomArc" startOffset="50%" text-anchor="middle">VĂN HỌC TP.HCM</textPath>
+                  </text>
+                  <text x="70" y="67" text-anchor="middle" fill="#161E24" font-family="Playfair Display, serif" font-size="22" font-weight="700">54</text>
+                  <text x="70" y="83" text-anchor="middle" fill="#9B570B" font-family="Be Vietnam Pro, sans-serif" font-size="10" font-weight="700" letter-spacing="1.4">TẬP TRUYỆN</text>
+                </svg>
+              </div>
+
+              <!-- Tem bưu chính Hồ Con Rùa tách wrapper -->
+              <div class="cover-stamp-card anim-item" style="--stagger: 6;">
+                <figure class="stamp-inner">
+                  <div class="mini-img-wrap">
+                    <img id="s1-img-stamp" class="mini-photo" alt="Hồ Con Rùa Sài Gòn" decoding="async">
+                    <div class="photo-fallback compact-fallback">
+                      <div class="fallback-badge">SÀI GÒN</div>
+                      <p class="fallback-title">Hồ Con Rùa</p>
+                    </div>
+                  </div>
+                  <figcaption class="stamp-meta">HỒ CON RÙA · SG</figcaption>
+                </figure>
+              </div>
+
+              <!-- Tấm Polaroid tách wrapper -->
+              <div class="cover-polaroid anim-item" style="--stagger: 7;">
+                <figure class="polaroid-body">
+                  <span class="washi-tape"></span>
+                  <div class="polaroid-media mini-img-wrap">
+                    <img id="s1-img-polaroid" class="mini-photo" alt="Góc sách giấy hoài niệm tuổi học trò" decoding="async">
+                    <div class="photo-fallback compact-fallback">
+                      <div class="fallback-badge">SÁCH GIẤY</div>
+                      <p class="fallback-title">Ký ức học trò</p>
+                    </div>
+                  </div>
+                  <figcaption class="polaroid-caption">Ký ức trang sách cũ</figcaption>
+                </figure>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =====================================================
+             SLIDE 2 — DÒNG CHẢY VĂN HỌC HIỆN ĐẠI TP.HCM
+             Hero Frame: x 1128..1824, y 112..432
+             ===================================================== -->
+        <section class="slide slide-2" data-slide="1" aria-label="Slide 2: Dòng chảy văn học hiện đại TP.HCM">
+          <div class="slide-inner layout-s2">
+            <div class="s2-top-row">
+              <header class="s2-header">
+                <h2 class="slide-title anim-item" style="--stagger: 0;">
+                  Dòng chảy văn học<br>hiện đại TP.HCM
+                </h2>
+                <p class="slide-lead anim-item" style="--stagger: 1;">
+                  Sau 1975, văn chương TP.HCM mở ra không gian sáng tác năng động, phóng khoáng và gắn bó sâu sắc với nhịp sống đô thị phương Nam.
+                </p>
+              </header>
+
+              <aside class="s2-doc-vignette anim-item" style="--stagger: 2;" aria-hidden="true">
+                <div class="s2-doc-photo-card">
+                  <span class="washi-tape tape-small"></span>
+                  <div class="mini-img-wrap s2-doc-media">
+                    <img id="s2-img-doc" class="mini-photo" alt="Giá sách văn học cũ" decoding="async">
+                    <div class="photo-fallback compact-fallback">
+                      <div class="fallback-badge">TƯ LIỆU</div>
+                      <p class="fallback-title">Sách TP.HCM</p>
+                    </div>
+                  </div>
+                  <span class="s2-doc-label">Sách giấy TP.HCM · 1975</span>
+                </div>
+              </aside>
+            </div>
+
+            <div class="top-hairline s2-top-rule anim-item" style="--stagger: 2;" aria-hidden="true"></div>
+
+            <div class="s2-spread">
+              <article class="s2-col anim-item" style="--stagger: 2;">
+                <div class="editorial-kicker">
+                  <span class="kicker-star" aria-hidden="true">✦</span> I · BỨC TRANH CHUNG SAU 1975
+                </div>
+                <h3 class="editorial-heading">Bản sắc văn học đô thị phương Nam</h3>
+                <ul class="editorial-list">
+                  <li>
+                    <span class="list-mark" aria-hidden="true">—</span>
+                    <div><strong>Cởi mở &amp; năng động:</strong> Tiếp nhận nhanh luồng tư duy mới, phản ánh đa chiều thành phố chuyển mình.</div>
+                  </li>
+                  <li>
+                    <span class="list-mark" aria-hidden="true">—</span>
+                    <div><strong>Gắn sát đời sống thường nhật:</strong> Đưa con hẻm, mái trường và khẩu ngữ Nam Bộ tự nhiên vào trang viết.</div>
+                  </li>
+                  <li>
+                    <span class="list-mark" aria-hidden="true">—</span>
+                    <div><strong>Giàu tinh thần nhân văn:</strong> Đề cao nghĩa tình, sự bao dung và những giá trị thiện lương gần gũi.</div>
+                  </li>
+                </ul>
+              </article>
+
+              <div class="spread-vline anim-item" style="--stagger: 3;" aria-hidden="true"></div>
+
+              <article class="s2-col anim-item" style="--stagger: 3;">
+                <div class="editorial-kicker brick">
+                  <span class="kicker-star" aria-hidden="true">✦</span> II · ĐIỂM NHẤN VĂN HÓA ĐỌC
+                </div>
+                <h3 class="editorial-heading">Hiện tượng văn học tuổi mới lớn</h3>
+                <p class="editorial-body">
+                  Tại TP.HCM, văn học thiếu nhi và tuổi học trò phát triển rực rỡ nhờ đời sống xuất bản sôi động và văn hóa đọc cởi mở.
+                </p>
+                <div class="editorial-note-strip">
+                  <div class="strip-label">BỆ PHÓNG · NXB TRẺ &amp; NXB KIM ĐỒNG (CN TP.HCM)</div>
+                  <p class="strip-text">
+                    Đưa sách tuổi học trò tới hàng triệu bạn đọc, biến việc chờ đón từng tập truyện mới thành nét đẹp văn hóa đọc nhiều thế hệ.
+                  </p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- =====================================================
+             SLIDE 3 — CHÂN DUNG TÁC GIẢ NGUYỄN NHẬT ÁNH (NÂNG CẤP CHIỀU SÂU)
+             Hero Frame: x 96..636, y 120..952
+             ===================================================== -->
+        <section class="slide slide-3" data-slide="2" aria-label="Slide 3: Chân dung tác giả Nguyễn Nhật Ánh">
+          <div class="slide-inner layout-s3">
+            <!-- Góc khung triển lãm kèm chấm sáng thở nhẹ & thẻ trích dẫn sắc nét -->
+            <div class="s3-portrait-accents" aria-hidden="true">
+              <div class="s3-frame-corner corner-tl anim-item" style="--stagger: 1;"><span class="corner-dot"></span></div>
+              <div class="s3-frame-corner corner-br anim-item" style="--stagger: 1;"><span class="corner-dot dot-alt"></span></div>
+              <div class="s3-quote-tag anim-item" style="--stagger: 5;">
+                <blockquote class="s3-quote-inner">
+                  “Viết cho trẻ em là viết cho những ai từng là trẻ em.”
+                </blockquote>
+              </div>
+            </div>
+
+            <!-- Cây bút máy nét rõ + vệt mực nét đứt tự chạy êm + hoa thị lấp lánh -->
+            <div class="s3-quill-wrap anim-item" style="--stagger: 2;" aria-hidden="true">
+              <svg class="s3-quill-ornament" viewBox="0 0 210 148" fill="none">
+                <rect x="86" y="16" width="106" height="114" rx="4" stroke="#161E24" stroke-opacity="0.30" stroke-width="1.4" fill="#FBF8F0" fill-opacity="0.82"/>
+                <line x1="104" y1="40" x2="174" y2="40" stroke="#9B570B" stroke-opacity="0.62" stroke-width="1.4"/>
+                <line x1="104" y1="58" x2="170" y2="58" stroke="#161E24" stroke-opacity="0.32" stroke-width="1.25"/>
+                <line x1="104" y1="76" x2="162" y2="76" stroke="#161E24" stroke-opacity="0.32" stroke-width="1.25"/>
+                <line x1="104" y1="94" x2="152" y2="94" stroke="#161E24" stroke-opacity="0.32" stroke-width="1.25"/>
+                <!-- Đường chữ ký cách điệu dưới trang bản thảo -->
+                <path d="M126 114 C134 106 140 119 148 111 C154 106 162 114 172 110" stroke="#9A3024" stroke-opacity="0.65" stroke-width="1.35" stroke-linecap="round"/>
+                <!-- Vệt mực nét đứt chạy êm dưới ngòi bút -->
+                <path class="s3-ink-trail" d="M14 124 C34 117 56 121 76 112" stroke="#9B570B" stroke-width="1.5" stroke-dasharray="4 4" stroke-linecap="round"/>
+                <!-- Hoa thị lấp lánh nhẹ gần bút -->
+                <path class="s3-quill-sparkle" d="M52 34L54.5 41.5L62 44L54.5 46.5L52 54L49.5 46.5L42 44L49.5 41.5Z" fill="#D68627"/>
+                <!-- Cây bút máy cổ điển khẽ lướt chậm -->
+                <g class="s3-quill-pen">
+                  <path d="M22 118 L70 70 L88 38 L104 54 L70 70 Z" stroke="#9A3024" stroke-width="1.65" fill="#B5473A" fill-opacity="0.14" stroke-linejoin="round"/>
+                  <path d="M70 70 L124 18" stroke="#9A3024" stroke-width="1.8" stroke-linecap="round"/>
+                  <circle cx="76" cy="64" r="3" fill="#9A3024"/>
+                </g>
+              </svg>
+            </div>
+
+            <div class="s3-content">
+              <header class="s3-header">
+                <h2 class="slide-title anim-item" style="--stagger: 0;">
+                  Nhà văn Nguyễn Nhật Ánh
+                </h2>
+                <p class="slide-lead anim-item" style="--stagger: 1;">
+                  “Người giữ vé về tuổi thơ” — gương mặt tiêu biểu của văn học TP.HCM.
+                </p>
+              </header>
+
+              <div class="s3-entries">
+                <article class="s3-entry anim-item" style="--stagger: 2;">
+                  <div class="s3-num">01</div>
+                  <div class="s3-body">
+                    <div class="s3-row-head">
+                      <h3>Tiểu sử &amp; gắn bó với TP.HCM</h3>
+                      <span class="s3-meta">1955 · Quảng Nam → Sài Gòn</span>
+                    </div>
+                    <p>Sinh năm 1955 tại Quảng Nam; sinh sống, làm việc và gắn trọn sự nghiệp sáng tác tại TP.HCM — cái nôi khơi nguồn bối cảnh đô thị trong trang viết.</p>
+                  </div>
+                </article>
+
+                <article class="s3-entry anim-item" style="--stagger: 3;">
+                  <div class="s3-num">02</div>
+                  <div class="s3-body">
+                    <div class="s3-row-head">
+                      <h3>Hành trình nghề nghiệp bền bỉ</h3>
+                      <span class="s3-meta">Hơn 100 đầu sách</span>
+                    </div>
+                    <p>Từng làm giáo viên, phóng viên báo <em>Sài Gòn Giải Phóng</em>, <em>Kiến Thức Ngày Nay</em> trước khi ghi dấu ấn bền bỉ với hơn 100 tác phẩm được yêu mến.</p>
+                  </div>
+                </article>
+
+                <article class="s3-entry anim-item" style="--stagger: 4;">
+                  <div class="s3-num">03</div>
+                  <div class="s3-body">
+                    <div class="s3-row-head">
+                      <h3>Phong cách nghệ thuật đặc trưng</h3>
+                      <span class="s3-meta">Hóm hỉnh · Trong trẻo · Nam Bộ</span>
+                    </div>
+                    <p>Giọng văn duyên dáng, đậm khẩu ngữ Nam Bộ, thấu hiểu tâm lý học trò và luôn gửi gắm niềm tin ấm áp vào vẻ đẹp trong sáng của con người.</p>
+                  </div>
+                </article>
+              </div>
+
+              <!-- Dải Tác phẩm tiêu biểu ghi dấu ấn ở chân cột phải -->
+              <aside class="s3-works-band anim-item" style="--stagger: 5;">
+                <span class="s3-works-label">TÁC PHẨM TIÊU BIỂU GHI DẤU ẤN</span>
+                <p class="s3-works-list">
+                  <strong>Kính Vạn Hoa</strong>
+                  <span class="work-star" aria-hidden="true">✦</span>
+                  <span>Mắt Biếc</span>
+                  <span class="work-star" aria-hidden="true">✦</span>
+                  <span>Cho Tôi Xin Một Vé Đi Tuổi Thơ</span>
+                  <span class="work-star" aria-hidden="true">✦</span>
+                  <span>Tôi Thấy Hoa Vàng Trên Cỏ Xanh</span>
+                </p>
+              </aside>
+            </div>
+          </div>
+        </section>
+
+        <!-- =====================================================
+             SLIDE 4 — TỔNG QUAN TÁC PHẨM "KÍNH VẠN HOA"
+             Hero Frame: x 1464..1824, y 120..646
+             ===================================================== -->
+        <section class="slide slide-4" data-slide="3" aria-label="Slide 4: Tổng quan tác phẩm Kính Vạn Hoa">
+          <div class="slide-inner layout-s4">
+            <div class="s4-archive-tag anim-item" style="--stagger: 4;" aria-hidden="true">
+              <span class="s4-archive-inner">1995 – 2009 · 54 TẬP</span>
+            </div>
+
+            <div class="s4-top-left">
+              <header class="s4-header">
+                <h2 class="slide-title anim-item" style="--stagger: 0;">
+                  Tổng quan tác phẩm “Kính Vạn Hoa”
+                </h2>
+                <p class="slide-lead anim-item" style="--stagger: 1;">
+                  Cột mốc rực rỡ nhất trong dòng truyện dài nhiều tập viết cho tuổi học trò Việt Nam.
+                </p>
+              </header>
+
+              <div class="s4-stats-band">
+                <article class="stat-col anim-item" style="--stagger: 2;">
+                  <span class="stat-index">KỶ LỤC XUẤT BẢN</span>
+                  <div class="stat-number accent-text-gold">54 TẬP</div>
+                  <p class="stat-desc">Ra mắt liên tục giai đoạn <strong>1995 – 2009</strong> tại NXB Kim Đồng.</p>
+                </article>
+
+                <article class="stat-col stat-col-wide anim-item" style="--stagger: 3;">
+                  <span class="stat-index">SỨC LAN TỎA</span>
+                  <div class="stat-number stat-number-wide accent-text-brick">HÀNG TRIỆU BẢN</div>
+                  <p class="stat-desc">Tái bản liên tục nhiều ấn bản, chinh phục nhiều thế hệ bạn đọc học trò.</p>
+                </article>
+
+                <article class="stat-col anim-item" style="--stagger: 4;">
+                  <span class="stat-index">ĐA PHƯƠNG TIỆN</span>
+                  <div class="stat-number accent-text-ink">CHUYỂN THỂ</div>
+                  <p class="stat-desc">Gây tiếng vang sâu đậm qua phim truyền hình (2004) và điện&nbsp;ảnh.</p>
+                </article>
+              </div>
+            </div>
+
+            <aside class="s4-decoding-band anim-item" style="--stagger: 5;">
+              <div class="decoding-emblem" aria-hidden="true">
+                <svg viewBox="0 0 64 64" fill="none">
+                  <polygon points="32,4 54,16 60,40 44,58 20,58 4,40 10,16" stroke="#9B570B" stroke-width="1.8" fill="#D68627" fill-opacity="0.09"/>
+                  <polygon points="32,14 46,22 49,38 39,49 25,49 15,38 18,22" stroke="#B5473A" stroke-width="1.4" fill="#B5473A" fill-opacity="0.12"/>
+                  <circle cx="32" cy="32" r="4.5" fill="#161E24"/>
+                </svg>
+              </div>
+              <div class="decoding-body">
+                <div class="editorial-kicker brick">GIẢI MÃ NHAN ĐỀ “KÍNH VẠN HOA”</div>
+                <p class="decoding-text">
+                  Chỉ cần xoay nhẹ ống kính là muôn vàn mảnh thủy tinh lại ghép thành hoa văn mới không lặp lại — <strong>ẩn dụ tinh tế cho thế giới tuổi học trò</strong> luôn biến hóa, vui buồn đan xen và rực rỡ sắc màu.
+                </p>
+              </div>
+              <svg class="s4-prism-rays" viewBox="0 0 110 110" fill="none" aria-hidden="true">
+                <g class="s4-prism-spin">
+                  <polygon points="55,12 91,33 91,77 55,98 19,77 19,33" stroke="#9B570B" stroke-opacity="0.34" stroke-width="1.25"/>
+                  <line x1="55" y1="12" x2="55" y2="98" stroke="#B5473A" stroke-opacity="0.24" stroke-width="1"/>
+                  <line x1="19" y1="33" x2="91" y2="77" stroke="#9B570B" stroke-opacity="0.24" stroke-width="1"/>
+                  <line x1="91" y1="33" x2="19" y2="77" stroke="#161E24" stroke-opacity="0.20" stroke-width="1"/>
+                  <circle cx="55" cy="55" r="4" fill="#D68627" fill-opacity="0.38"/>
+                </g>
+                <path class="s4-ray-star" d="M92 10L94.2 16.2L100.5 18.5L94.2 20.8L92 27L89.8 20.8L83.5 18.5L89.8 16.2Z" fill="#D68627"/>
+              </svg>
+            </aside>
+          </div>
+        </section>
+
+        <!-- =====================================================
+             SLIDE 5 — BỘ BA NHÂN VẬT HUYỀN THOẠI
+             Hero Frame: x 1364..1824, y 104..310 (460x206 đồng bộ Slide 6)
+             ===================================================== -->
+        <section class="slide slide-5" data-slide="4" aria-label="Slide 5: Bộ ba nhân vật huyền thoại">
+          <div class="slide-inner layout-s5">
+            <header class="s5-header">
+              <h2 class="slide-title anim-item" style="--stagger: 0;">
+                Bộ ba nhân vật huyền thoại
+              </h2>
+              <p class="slide-lead anim-item" style="--stagger: 1;">
+                Ba cá tính đối lập nhưng bù trừ hoàn hảo, tạo nên linh hồn và tiếng cười xuyên suốt 54 tập truyện.
+              </p>
+            </header>
+
+            <div class="s5-trio-grid">
+              <article class="char-plate is-highlighted anim-item" style="--stagger: 2;" data-char="quyrom" data-interactive="true" tabindex="0">
+                <div class="char-top">
+                  <div class="char-seal seal-gold" aria-hidden="true">
+                    <span class="seal-letter">Q</span>
+                  </div>
+                  <div class="char-title-group">
+                    <span class="char-role role-gold">“BỘ NÃO” BÀY ĐỦ TRÒ</span>
+                    <h3 class="char-name">Quý Ròm</h3>
+                  </div>
+                </div>
+                <div class="char-traits-line">Thông minh &nbsp;·&nbsp; Lém lỉnh &nbsp;·&nbsp; Nóng nảy</div>
+                <p class="char-desc">
+                  Giỏi tự nhiên, nhạy bén và đầy sáng kiến; tuy hơi ba hoa, dễ nổi nóng nhưng luôn là người khơi mào mọi cuộc phiêu lưu thú vị.
+                </p>
+                <div class="char-signature">
+                  <span class="sig-label">Dấu ấn:</span> Cặp kính cận &amp; những sáng kiến&nbsp;“trời&nbsp;ơi”
+                </div>
+                <svg class="char-watermark wm-a" viewBox="0 0 120 76" fill="none" aria-hidden="true">
+                  <circle cx="34" cy="42" r="20" stroke="#9B570B" stroke-width="2"/>
+                  <circle cx="86" cy="42" r="20" stroke="#9B570B" stroke-width="2"/>
+                  <path d="M54 42H66M14 38L4 32M106 38L116 32" stroke="#9B570B" stroke-width="2" stroke-linecap="round"/>
+                  <path d="M60 8L56 20H63L59 29" stroke="#9B570B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </article>
+
+              <article class="char-plate anim-item" style="--stagger: 3;" data-char="tieulong" data-interactive="true" tabindex="0">
+                <div class="char-top">
+                  <div class="char-seal seal-brick" aria-hidden="true">
+                    <span class="seal-letter">T</span>
+                  </div>
+                  <div class="char-title-group">
+                    <span class="char-role role-brick">“HIỆP SĨ” TRỌNG NGHĨA KHÍ</span>
+                    <h3 class="char-name">Tiểu Long</h3>
+                  </div>
+                </div>
+                <div class="char-traits-line">Hiền lành &nbsp;·&nbsp; Thật thà &nbsp;·&nbsp; Mê võ thuật</div>
+                <p class="char-desc">
+                  Chậm rãi, chất phác, đam mê võ thuật và khỏe mạnh; luôn sẵn lòng đứng ra che chở, bảo vệ bạn bè trước mọi tình huống khó khăn.
+                </p>
+                <div class="char-signature">
+                  <span class="sig-label">Dấu ấn:</span> Thế võ nhà nòi &amp; tấm lòng nghĩa&nbsp;hiệp
+                </div>
+                <svg class="char-watermark wm-b" viewBox="0 0 120 84" fill="none" aria-hidden="true">
+                  <path d="M60 10L66 24L81 26L70 36L73 51L60 44L47 51L50 36L39 26L54 24Z" stroke="#9A3024" stroke-width="1.8" stroke-linejoin="round"/>
+                  <path d="M18 62H102M60 62L46 78M60 62L74 78" stroke="#9A3024" stroke-width="2.2" stroke-linecap="round"/>
+                </svg>
+              </article>
+
+              <article class="char-plate anim-item" style="--stagger: 4;" data-char="nhohanh" data-interactive="true" tabindex="0">
+                <div class="char-top">
+                  <div class="char-seal seal-ink" aria-hidden="true">
+                    <span class="seal-letter">H</span>
+                  </div>
+                  <div class="char-title-group">
+                    <span class="char-role role-ink">“TỪ ĐIỂN BIẾT ĐI”</span>
+                    <h3 class="char-name">Nhỏ Hạnh</h3>
+                  </div>
+                </div>
+                <div class="char-traits-line">Học giỏi toàn diện &nbsp;·&nbsp; Dịu dàng &nbsp;·&nbsp; Điềm tĩnh</div>
+                <p class="char-desc">
+                  Hiểu biết sâu rộng, nhẹ nhàng và tinh tế; là người gỡ rối thông thái, thường xuyên hóa giải những màn tranh cãi của hai cậu bạn.
+                </p>
+                <div class="char-signature">
+                  <span class="sig-label">Dấu ấn:</span> Nụ cười dịu hiền &amp; kho tri thức đáng&nbsp;nể
+                </div>
+                <svg class="char-watermark wm-c" viewBox="0 0 120 84" fill="none" aria-hidden="true">
+                  <path d="M16 42C30 36 46 37 60 46C74 37 90 36 104 42V74C90 68 74 69 60 76C46 69 30 68 16 74V42Z" stroke="#161E24" stroke-width="1.8" stroke-linejoin="round"/>
+                  <line x1="60" y1="46" x2="60" y2="76" stroke="#161E24" stroke-width="1.6"/>
+                  <circle cx="60" cy="20" r="5" stroke="#161E24" stroke-width="1.6"/>
+                  <circle cx="70" cy="24" r="5" stroke="#161E24" stroke-width="1.4"/>
+                  <circle cx="50" cy="24" r="5" stroke="#161E24" stroke-width="1.4"/>
+                </svg>
+              </article>
+            </div>
+
+            <div class="s5-editorial-strip anim-item" style="--stagger: 5;">
+              <span class="strip-diamond" aria-hidden="true">◆</span>
+              <p class="synergy-caption" id="s5-synergy-text">
+                <strong>Quý Ròm</strong> nhanh trí &nbsp;⇄&nbsp; <strong>Tiểu Long</strong> nghĩa hiệp &nbsp;⇄&nbsp; <strong>Nhỏ Hạnh</strong> điềm tĩnh: Sự tương phản bổ khuyết tạo nên tiếng cười và tình bạn bền chặt.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- =====================================================
+             SLIDE 6 — CỐT TRUYỆN TRỰC QUAN & 54 MẢNH GHÉP (INTERACTIVE)
+             Hero Frame: x 1364..1824, y 104..310 (460x206 đồng bộ Slide 5)
+             ===================================================== -->
+        <section class="slide slide-6" data-slide="5" aria-label="Slide 6: Cốt truyện trực quan và 54 mảnh ghép">
+          <div class="slide-inner layout-s6">
+            <header class="s6-header">
+              <h2 class="slide-title anim-item" style="--stagger: 0;">
+                Cốt truyện trực quan &amp; 54 mảnh ghép
+              </h2>
+              <p class="slide-lead anim-item" style="--stagger: 1;">
+                Mỗi tập là một câu chuyện khép kín độc lập, xoay quanh ba trụ cột quen thuộc của tuổi học trò.
+              </p>
+            </header>
+
+            <div class="s6-grid">
+              <div class="s6-pillars">
+                <div class="zone-micro-label anim-item" style="--stagger: 2;">BA TRỤ CỘT NỘI DUNG XUYÊN SUỐT</div>
+
+                <article class="pillar-row anim-item" style="--stagger: 2;">
+                  <div class="pillar-num gold">01</div>
+                  <div class="pillar-body">
+                    <h3>Chuyện trường lớp &amp; thi cử</h3>
+                    <p>Giờ kiểm tra hồi hộp, trò nghịch ngợm trong lớp, kỷ niệm thầy cô và áp lực điểm số học trò.</p>
+                  </div>
+                </article>
+
+                <article class="pillar-row anim-item" style="--stagger: 3;">
+                  <div class="pillar-num brick">02</div>
+                  <div class="pillar-body">
+                    <h3>Tình bạn, gia đình &amp; rung động</h3>
+                    <p>Giận hờn trẻ con, tình anh em ấm áp trong gia đình và những xao xuyến trong trẻo tuổi mới lớn.</p>
+                  </div>
+                </article>
+
+                <article class="pillar-row anim-item" style="--stagger: 4;">
+                  <div class="pillar-num ink">03</div>
+                  <div class="pillar-body">
+                    <h3>Phiêu lưu &amp; “phá án” học trò</h3>
+                    <p>Hành trình khám phá giàu trí tưởng tượng, giải mã bí ẩn phố phường bằng tò mò và lòng dũng cảm.</p>
+                  </div>
+                </article>
+              </div>
+
+              <div class="s6-interactive-zone" data-interactive-zone="true">
+                <div class="zone-micro-label anim-item" style="--stagger: 2;">MỤC LỤC 4 TẬP TIÊU BIỂU &nbsp;·&nbsp; BẤM CHỌN ĐỂ XEM TÓM TẮT</div>
+
+                <div class="episode-catalog anim-item" style="--stagger: 3;" role="tablist" aria-label="Bốn tập truyện tiêu biểu">
+                  <button type="button" class="ep-tab is-active" role="tab" aria-selected="true" data-ep="0" data-interactive="true">
+                    <span class="ep-vol">TẬP 01</span>
+                    <span class="ep-title">Nhà ảo thuật</span>
+                  </button>
+                  <button type="button" class="ep-tab" role="tab" aria-selected="false" data-ep="1" data-interactive="true">
+                    <span class="ep-vol">TẬP 08</span>
+                    <span class="ep-title">Bắt đền hoa sứ</span>
+                  </button>
+                  <button type="button" class="ep-tab" role="tab" aria-selected="false" data-ep="2" data-interactive="true">
+                    <span class="ep-vol">TẬP 09</span>
+                    <span class="ep-title">Con mả con ma</span>
+                  </button>
+                  <button type="button" class="ep-tab" role="tab" aria-selected="false" data-ep="3" data-interactive="true">
+                    <span class="ep-vol">TẬP 30</span>
+                    <span class="ep-title">Quán Kem</span>
+                  </button>
+                </div>
+
+                <div class="ep-detail-sheet anim-item" style="--stagger: 4;" id="ep-detail-card" role="tabpanel">
+                  <div class="sheet-bookmark" id="sheet-bookmark" aria-hidden="true"></div>
+                  <div class="ep-detail-inner" id="ep-detail-inner">
+                    <div class="ep-meta-row">
+                      <div class="ep-meta-left">
+                        <span class="ep-motif-icon" id="ep-motif-icon" aria-hidden="true"></span>
+                        <span class="ep-badge" id="ep-badge">TẬP 01 · KHỞI ĐẦU BỘ TRUYỆN</span>
+                      </div>
+                      <span class="ep-pillar-label" id="ep-pillar-tag">Phiêu lưu &amp; “Phá án”</span>
+                    </div>
+
+                    <h3 class="ep-detail-title" id="ep-detail-title">Nhà ảo thuật</h3>
+
+                    <p class="ep-summary" id="ep-summary">
+                      Mở đầu hành trình của bộ ba Quý Ròm, Tiểu Long và Nhỏ Hạnh khi cả nhóm say mê theo dõi gánh xiếc ảo thuật, rồi tự lần theo manh mối giải mã bí mật đằng sau những màn biểu diễn kỳ ảo trên sân khấu.
+                    </p>
+
+                    <div class="ep-takeaway-row">
+                      <span class="takeaway-label">ĐIỂM NHẤN NỔI BẬT</span>
+                      <p class="takeaway-text" id="ep-takeaway">
+                        Định hình chất trinh thám học trò duyên dáng, giới thiệu sắc nét tính cách đối lập nhưng gắn kết của bộ ba nhân vật chính.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =====================================================
+             SLIDE 7 — KHÔNG GIAN TP.HCM (SÀI GÒN) TRONG TRANG SÁCH
+             Hero Frame: x 96..688, y 304..924 (chống lóe viền + vệt nắng phim êm)
+             ===================================================== -->
+        <section class="slide slide-7" data-slide="6" aria-label="Slide 7: Không gian TP.HCM trong trang sách">
+          <div class="slide-inner layout-s7">
+            <header class="s7-header">
+              <h2 class="slide-title anim-item" style="--stagger: 0;">
+                Không gian TP.HCM trong trang sách
+              </h2>
+              <p class="slide-lead anim-item" style="--stagger: 1;">
+                Hơi thở đô thị Sài Gòn thập niên 1990 – 2000 hiện lên mộc mạc, rộn ràng và đầy hoài niệm.
+              </p>
+            </header>
+
+            <div class="s7-body">
+              <div class="s7-hero-slot" aria-hidden="true"></div>
+
+              <div class="s7-collage-stack">
+                <figure class="collage-plate plate-taped anim-item" style="--stagger: 2;">
+                  <span class="washi-tape tape-album" aria-hidden="true"></span>
+                  <div class="collage-img-wrap film-sheen-a">
+                    <img id="s7-img-school" class="collage-img film-zoom-a" alt="Sân trường cổ điển tại TP.HCM" decoding="async">
+                    <div class="photo-fallback" aria-hidden="true">
+                      <div class="fallback-pattern"></div>
+                      <div class="fallback-badge">SÂN TRƯỜNG SÀI GÒN</div>
+                      <p class="fallback-title">Góc trường xưa rợp nắng giờ ra chơi</p>
+                    </div>
+                  </div>
+                  <figcaption class="collage-caption">Sân trường Petrus Ký (Lê Hồng Phong)</figcaption>
+                </figure>
+
+                <figure class="collage-plate plate-stamped anim-item" style="--stagger: 3;">
+                  <span class="album-postmark" aria-hidden="true">SG · 90s</span>
+                  <div class="collage-img-wrap film-sheen-b">
+                    <img id="s7-img-books" class="collage-img film-zoom-b" alt="Không gian tiệm sách cũ ấm áp" decoding="async">
+                    <div class="photo-fallback" aria-hidden="true">
+                      <div class="fallback-pattern"></div>
+                      <div class="fallback-badge">TIỆM SÁCH CŨ</div>
+                      <p class="fallback-title">Góc tiệm sách cũ &amp; mùa hè học trò</p>
+                    </div>
+                  </div>
+                  <figcaption class="collage-caption">Góc tiệm sách cũ &amp; mùa hè học trò</figcaption>
+                </figure>
+              </div>
+
+              <div class="s7-notes-col">
+                <article class="s7-note anim-item" style="--stagger: 3;">
+                  <div class="s7-note-label">CON HẺM &amp; SÂN TRƯỜNG</div>
+                  <p>Nhịp sống rộn ràng trong những con hẻm nhỏ Sài Gòn, tiếng trống tan trường và trò chơi tuổi thơ rộn rã tiếng cười.</p>
+                </article>
+
+                <article class="s7-note anim-item" style="--stagger: 4;">
+                  <div class="s7-note-label">QUÁN KEM &amp; TIỆM SÁCH CŨ</div>
+                  <p>Điểm hẹn bình dị góc phố — nơi sẻ chia câu chuyện bạn bè, nuôi dưỡng niềm say mê đọc sách và rung động tinh khôi.</p>
+                </article>
+
+                <article class="s7-note anim-item" style="--stagger: 5;">
+                  <div class="s7-note-label">LỜI ĂN TIẾNG NÓI NAM BỘ</div>
+                  <p>Cách xưng hô gần gũi, khẩu ngữ phương Nam tự nhiên và hóm hỉnh giúp từng trang truyện thấm đẫm bản sắc TP.HCM.</p>
+                </article>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =====================================================
+             SLIDE 8 — GIÁ TRỊ NGHỆ THUẬT & SỨC SỐNG THỜI ĐẠI
+             Hero Frame: x 1304..1824, y 104..336 (520x232)
+             ===================================================== -->
+        <section class="slide slide-8" data-slide="7" aria-label="Slide 8: Giá trị nghệ thuật và sức sống thời đại">
+          <div class="slide-inner layout-s8">
+            <header class="s8-header">
+              <h2 class="slide-title anim-item" style="--stagger: 0;">
+                Giá trị nghệ thuật &amp;<br>Sức sống thời đại
+              </h2>
+              <p class="slide-lead anim-item" style="--stagger: 1;">
+                Sức hấp dẫn bền bỉ vượt thời gian của một biểu tượng văn học hiện đại TP.HCM.
+              </p>
+            </header>
+
+            <div class="top-hairline s8-top-rule anim-item" style="--stagger: 2;" aria-hidden="true"></div>
+
+            <div class="s8-spread">
+              <article class="s8-col anim-item" style="--stagger: 2;">
+                <div class="s8-col-head">
+                  <svg class="s8-motif motif-a" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                    <path d="M4 10C10 7.5 14.5 8 18 11.5C21.5 8 26 7.5 32 10V28C26 25.5 21.5 26 18 29C14.5 26 10 25.5 4 28V10Z" stroke="#9B570B" stroke-width="1.8" stroke-linejoin="round"/>
+                    <line x1="18" y1="11.5" x2="18" y2="29" stroke="#9B570B" stroke-width="1.6"/>
+                  </svg>
+                  <div>
+                    <div class="editorial-kicker">I · BÚT PHÁP</div>
+                    <h3 class="editorial-heading">Nghệ thuật kể chuyện bậc thầy</h3>
+                  </div>
+                </div>
+                <div class="s8-items">
+                  <div class="s8-item">
+                    <h4>Cấu trúc mở độc lập mà gắn kết</h4>
+                    <p>Mỗi tập có cốt truyện khép kín trọn vẹn, 54 tập nối tiếp tạo thế giới nhân vật sống động, nhất quán.</p>
+                  </div>
+                  <div class="s8-item">
+                    <h4>Đối thoại sắc sảo, giàu chất điện ảnh</h4>
+                    <p>Lời thoại tự nhiên, lém lỉnh, dựng hình nhân vật và bối cảnh rõ nét như thước phim tuổi thơ.</p>
+                  </div>
+                  <div class="s8-item">
+                    <h4>Nhịp điệu nhanh, duyên dáng</h4>
+                    <p>Cài cắm bất ngờ tinh tế, pha trộn tiếng cười hồn nhiên với những khoảng lắng cảm xúc nhẹ nhàng.</p>
+                  </div>
+                </div>
+              </article>
+
+              <div class="spread-vline anim-item" style="--stagger: 3;" aria-hidden="true"></div>
+
+              <article class="s8-col anim-item" style="--stagger: 3;">
+                <div class="s8-col-head">
+                  <svg class="s8-motif motif-b" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                    <path d="M18 4L21.5 14.5L32 18L21.5 21.5L18 32L14.5 21.5L4 18L14.5 14.5Z" stroke="#9A3024" stroke-width="1.8" stroke-linejoin="round" fill="#B5473A" fill-opacity="0.08"/>
+                    <circle cx="18" cy="18" r="3" fill="#9A3024"/>
+                  </svg>
+                  <div>
+                    <div class="editorial-kicker brick">II · DI SẢN</div>
+                    <h3 class="editorial-heading">Giá trị nhân văn &amp; Sức sống</h3>
+                  </div>
+                </div>
+                <div class="s8-items">
+                  <div class="s8-item">
+                    <h4>Nuôi dưỡng văn hóa đọc nhiều thế hệ</h4>
+                    <p>Khơi gợi niềm yêu thích đọc sách tự nhiên cho hàng triệu bạn trẻ Việt Nam suốt ba thập kỷ qua.</p>
+                  </div>
+                  <div class="s8-item">
+                    <h4>Giáo dục nhân cách không giáo điều</h4>
+                    <p>Gieo mầm lòng nhân ái, sự trung thực và tình bạn chân thành qua những câu chuyện đời thường gần gũi.</p>
+                  </div>
+                  <div class="s8-item">
+                    <h4>Ký ức tập thể của văn học TP.HCM</h4>
+                    <p>Trở thành biểu tượng đẹp lưu giữ ký ức tuổi thơ Sài Gòn trong dòng chảy văn học hiện đại nước nhà.</p>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- =====================================================
+             SLIDE 9 — THÔNG ĐIỆP KẾT THÚC & Q&A (HOÀN THIỆN 4 GÓC CÂN BẰNG)
+             ===================================================== -->
+        <section class="slide slide-9" data-slide="8" aria-label="Slide 9: Thông điệp kết thúc và thảo luận">
+          <div class="slide-inner layout-s9">
+            <!-- Góc trên trái: Ảnh kỷ niệm 246px -->
+            <div class="s9-memory-wrap s9-mem-tl anim-item" style="--stagger: 3;" aria-hidden="true">
+              <figure class="s9-memory-body body-tl">
+                <span class="washi-tape tape-small"></span>
+                <div class="mini-img-wrap s9-mem-media">
+                  <img id="s9-img-left" class="mini-photo kb-mem-a" alt="Ký ức góc phố Sài Gòn" decoding="async">
+                  <div class="photo-fallback compact-fallback">
+                    <div class="fallback-badge">KÝ ỨC</div>
+                    <p class="fallback-title">Sài Gòn xưa</p>
+                  </div>
+                </div>
+                <figcaption class="s9-mem-caption">Góc phố kỷ niệm</figcaption>
+              </figure>
+            </div>
+
+            <!-- Góc trên phải: Con dấu tròn hoài niệm hô ứng trực tiếp Slide 1 -->
+            <div class="s9-seal-wrap anim-item" style="--stagger: 3;" aria-hidden="true">
+              <svg class="s9-rubber-seal" viewBox="0 0 164 164" fill="none">
+                <defs>
+                  <path id="s9SealTop" d="M 30,82 A 52,52 0 1,1 134,82"/>
+                  <path id="s9SealBottom" d="M 24,82 A 58,58 0 0,0 140,82"/>
+                </defs>
+                <circle cx="82" cy="82" r="76" stroke="#9A3024" stroke-width="1.6" stroke-dasharray="4 3" fill="#FBF8F0" fill-opacity="0.72"/>
+                <circle cx="82" cy="82" r="67" stroke="#9A3024" stroke-width="1.15"/>
+                <circle cx="82" cy="82" r="42" stroke="#9B570B" stroke-width="1" stroke-opacity="0.62"/>
+                <text fill="#9A3024" font-family="Be Vietnam Pro, sans-serif" font-size="8.8" font-weight="700" letter-spacing="1.15">
+                  <textPath href="#s9SealTop" startOffset="50%" text-anchor="middle">VĂN HỌC HIỆN ĐẠI TP.HCM</textPath>
+                </text>
+                <text fill="#9A3024" font-family="Be Vietnam Pro, sans-serif" font-size="8.6" font-weight="700" letter-spacing="0.95">
+                  <textPath href="#s9SealBottom" startOffset="50%" text-anchor="middle">KÍNH VẠN HOA · 1995 – 2009</textPath>
+                </text>
+                <path d="M82 60L84.4 66.6L91 69L84.4 71.4L82 78L79.6 71.4L73 69L79.6 66.6Z" fill="#D68627"/>
+                <text x="82" y="99" text-anchor="middle" fill="#161E24" font-family="Playfair Display, serif" font-style="italic" font-size="16" font-weight="700">54 Tập</text>
+              </svg>
+            </div>
+
+            <!-- Góc dưới trái (trên cụm HUD): Trang sách mở tỏa tia sáng nhỏ thở êm -->
+            <div class="s9-book-wrap anim-item" style="--stagger: 4;" aria-hidden="true">
+              <svg class="s9-open-book-svg" viewBox="0 0 160 110" fill="none">
+                <!-- Tia sáng tỏa mềm phía trên trang sách -->
+                <g class="s9-book-rays">
+                  <line x1="80" y1="12" x2="80" y2="27" stroke="#D68627" stroke-width="1.5" stroke-linecap="round"/>
+                  <line x1="54" y1="20" x2="62" y2="32" stroke="#D68627" stroke-width="1.35" stroke-linecap="round"/>
+                  <line x1="106" y1="20" x2="98" y2="32" stroke="#D68627" stroke-width="1.35" stroke-linecap="round"/>
+                  <line x1="36" y1="36" x2="47" y2="43" stroke="#B5473A" stroke-opacity="0.7" stroke-width="1.25" stroke-linecap="round"/>
+                  <line x1="124" y1="36" x2="113" y2="43" stroke="#B5473A" stroke-opacity="0.7" stroke-width="1.25" stroke-linecap="round"/>
+                </g>
+                <!-- Trang sách mở nét mảnh thanh thoát -->
+                <path d="M22 54 C42 46 64 48 80 58 C96 48 118 46 138 54 V92 C118 84 96 86 80 96 C64 86 42 84 22 92 Z"
+                  fill="#FBF8F0" fill-opacity="0.82" stroke="#161E24" stroke-opacity="0.58" stroke-width="1.5" stroke-linejoin="round"/>
+                <line x1="80" y1="58" x2="80" y2="96" stroke="#161E24" stroke-opacity="0.48" stroke-width="1.35"/>
+                <path d="M34 64 C48 60 60 61 70 66 M34 74 C48 70 60 71 70 76" stroke="#9B570B" stroke-opacity="0.58" stroke-width="1.15" stroke-linecap="round"/>
+                <path d="M126 64 C112 60 100 61 90 66 M126 74 C112 70 100 71 90 76" stroke="#9A3024" stroke-opacity="0.52" stroke-width="1.15" stroke-linecap="round"/>
+              </svg>
+            </div>
+
+            <!-- Góc dưới phải: Ảnh kỷ niệm 246px -->
+            <div class="s9-memory-wrap s9-mem-br anim-item" style="--stagger: 4;" aria-hidden="true">
+              <figure class="s9-memory-body body-br">
+                <span class="washi-tape tape-small"></span>
+                <div class="mini-img-wrap s9-mem-media">
+                  <img id="s9-img-right" class="mini-photo kb-mem-b" alt="Ký ức mái trường Sài Gòn" decoding="async">
+                  <div class="photo-fallback compact-fallback">
+                    <div class="fallback-badge">TUỔI THƠ</div>
+                    <p class="fallback-title">Mái trường xưa</p>
+                  </div>
+                </div>
+                <figcaption class="s9-mem-caption">Mái trường Sài Gòn</figcaption>
+              </figure>
+            </div>
+
+            <!-- Các chấm hoa thị lấp lánh nhẹ quanh nền lăng kính trung tâm -->
+            <svg class="s9-sparkles-layer anim-item" style="--stagger: 2;" viewBox="0 0 1728 888" fill="none" aria-hidden="true">
+              <path class="s9-sp sp-1" d="M396 142L399 151L408 154L399 157L396 166L393 157L384 154L393 151Z" fill="#D68627"/>
+              <path class="s9-sp sp-2" d="M1344 162L1346.5 169.5L1354 172L1346.5 174.5L1344 182L1341.5 174.5L1334 172L1341.5 169.5Z" fill="#B5473A"/>
+              <path class="s9-sp sp-3" d="M310 538L312.5 545.5L320 548L312.5 550.5L310 558L307.5 550.5L300 548L307.5 545.5Z" fill="#D68627"/>
+              <path class="s9-sp sp-4" d="M1426 516L1429 525L1438 528L1429 531L1426 540L1423 531L1414 528L1423 525Z" fill="#D68627"/>
+            </svg>
+
+            <!-- 2 cành hoa sứ đối xứng đặt thoáng hai bên bảng cảm ơn (không chạm bóng đổ bảng) -->
+            <div class="s9-branch-wrap s9-branch-left anim-item" style="--stagger: 3;" aria-hidden="true">
+              <svg class="s9-branch-svg" viewBox="0 0 190 130" fill="none">
+                <defs>
+                  <radialGradient id="s9CoreLeft" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#F7D87C"/>
+                    <stop offset="70%" stop-color="#D68627"/>
+                    <stop offset="100%" stop-color="#B5473A" stop-opacity="0.85"/>
+                  </radialGradient>
+                </defs>
+                <g class="s9-sway-left">
+                  <path d="M16 112 Q78 72 139 64" stroke="#9B570B" stroke-width="1.45" stroke-linecap="round"/>
+                  <path d="M62 86 C50 66 56 48 72 42 C84 58 78 76 62 86 Z" stroke="#9B570B" stroke-width="1.2" fill="#D68627" fill-opacity="0.09"/>
+                  <path d="M104 72 C100 52 112 38 128 39 C132 55 122 68 104 72 Z" stroke="#9B570B" stroke-width="1.2" fill="#D68627" fill-opacity="0.09"/>
+                  <path d="M84 78 C96 86 106 96 108 108 C92 108 82 96 84 78 Z" stroke="#9B570B" stroke-width="1.1" fill="#D68627" fill-opacity="0.08"/>
+                  <g transform="translate(158 62) scale(0.84)">
+                    <path d="M0,-3 C7,-7 10,-18 3.5,-24 C0.5,-26.5 -4,-24 -6,-18 C-8,-12 -4,-6 0,-3 Z" fill="#FFFDF8" stroke="#9A3024" stroke-width="1.25" transform="rotate(0)"/>
+                    <path d="M0,-3 C7,-7 10,-18 3.5,-24 C0.5,-26.5 -4,-24 -6,-18 C-8,-12 -4,-6 0,-3 Z" fill="#FFFDF8" stroke="#9A3024" stroke-width="1.25" transform="rotate(72)"/>
+                    <path d="M0,-3 C7,-7 10,-18 3.5,-24 C0.5,-26.5 -4,-24 -6,-18 C-8,-12 -4,-6 0,-3 Z" fill="#FFFDF8" stroke="#9A3024" stroke-width="1.25" transform="rotate(144)"/>
+                    <path d="M0,-3 C7,-7 10,-18 3.5,-24 C0.5,-26.5 -4,-24 -6,-18 C-8,-12 -4,-6 0,-3 Z" fill="#FFFDF8" stroke="#9A3024" stroke-width="1.25" transform="rotate(216)"/>
+                    <path d="M0,-3 C7,-7 10,-18 3.5,-24 C0.5,-26.5 -4,-24 -6,-18 C-8,-12 -4,-6 0,-3 Z" fill="#FFFDF8" stroke="#9A3024" stroke-width="1.25" transform="rotate(288)"/>
+                    <circle cx="0" cy="0" r="6.2" fill="url(#s9CoreLeft)"/>
+                  </g>
+                </g>
+              </svg>
+            </div>
+
+            <div class="s9-branch-wrap s9-branch-right anim-item" style="--stagger: 3;" aria-hidden="true">
+              <svg class="s9-branch-svg" viewBox="0 0 190 130" fill="none">
+                <defs>
+                  <radialGradient id="s9CoreRight" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#F7D87C"/>
+                    <stop offset="70%" stop-color="#D68627"/>
+                    <stop offset="100%" stop-color="#B5473A" stop-opacity="0.85"/>
+                  </radialGradient>
+                </defs>
+                <g class="s9-sway-right">
+                  <path d="M174 112 Q112 72 51 64" stroke="#9B570B" stroke-width="1.45" stroke-linecap="round"/>
+                  <path d="M128 86 C140 66 134 48 118 42 C106 58 112 76 128 86 Z" stroke="#9B570B" stroke-width="1.2" fill="#D68627" fill-opacity="0.09"/>
+                  <path d="M86 72 C90 52 78 38 62 39 C58 55 68 68 86 72 Z" stroke="#9B570B" stroke-width="1.2" fill="#D68627" fill-opacity="0.09"/>
+                  <path d="M106 78 C94 86 84 96 82 108 C98 108 108 96 106 78 Z" stroke="#9B570B" stroke-width="1.1" fill="#D68627" fill-opacity="0.08"/>
+                  <g transform="translate(32 62) scale(0.84)">
+                    <path d="M0,-3 C7,-7 10,-18 3.5,-24 C0.5,-26.5 -4,-24 -6,-18 C-8,-12 -4,-6 0,-3 Z" fill="#FFFDF8" stroke="#9A3024" stroke-width="1.25" transform="rotate(0)"/>
+                    <path d="M0,-3 C7,-7 10,-18 3.5,-24 C0.5,-26.5 -4,-24 -6,-18 C-8,-12 -4,-6 0,-3 Z" fill="#FFFDF8" stroke="#9A3024" stroke-width="1.25" transform="rotate(72)"/>
+                    <path d="M0,-3 C7,-7 10,-18 3.5,-24 C0.5,-26.5 -4,-24 -6,-18 C-8,-12 -4,-6 0,-3 Z" fill="#FFFDF8" stroke="#9A3024" stroke-width="1.25" transform="rotate(144)"/>
+                    <path d="M0,-3 C7,-7 10,-18 3.5,-24 C0.5,-26.5 -4,-24 -6,-18 C-8,-12 -4,-6 0,-3 Z" fill="#FFFDF8" stroke="#9A3024" stroke-width="1.25" transform="rotate(216)"/>
+                    <path d="M0,-3 C7,-7 10,-18 3.5,-24 C0.5,-26.5 -4,-24 -6,-18 C-8,-12 -4,-6 0,-3 Z" fill="#FFFDF8" stroke="#9A3024" stroke-width="1.25" transform="rotate(288)"/>
+                    <circle cx="0" cy="0" r="6.2" fill="url(#s9CoreRight)"/>
+                  </g>
+                </g>
+              </svg>
+            </div>
+
+            <div class="s9-center-wrap">
+              <div class="s9-quote-mark anim-item" style="--stagger: 0;" aria-hidden="true">“</div>
+
+              <blockquote class="s9-quote anim-item" style="--stagger: 1;">
+                Ai cũng giữ trong tim một chiếc kính vạn hoa của riêng mình — chỉ cần mở lại trang sách, cả bầu trời tuổi thơ Sài Gòn lại trong trẻo hiện về.
+              </blockquote>
+
+              <p class="s9-conclusion anim-item" style="--stagger: 2;">
+                <strong>Kính Vạn Hoa</strong> của nhà văn <strong class="author-nowrap">Nguyễn Nhật Ánh</strong> không chỉ là kỷ vật tuổi học trò của nhiều thế hệ bạn đọc, mà còn là mảnh ghép sáng giá khẳng định sức sống nhân văn của văn học hiện&nbsp;đại&nbsp;TP.HCM.
+              </p>
+
+              <div class="s9-divider anim-item" style="--stagger: 3;" aria-hidden="true">
+                <span></span>
+                <i></i>
+                <span></span>
+              </div>
+
+              <!-- Bảng cảm ơn cổ điển kèm 4 góc chỉ vàng nắng & tỏa sáng ấm -->
+              <div class="s9-thanks-plaque anim-item" style="--stagger: 4;">
+                <span class="plaque-corner pc-tl" aria-hidden="true"></span>
+                <span class="plaque-corner pc-tr" aria-hidden="true"></span>
+                <span class="plaque-corner pc-bl" aria-hidden="true"></span>
+                <span class="plaque-corner pc-br" aria-hidden="true"></span>
+                <h2 class="thanks-title">Cảm ơn Cô và các bạn đã lắng nghe</h2>
+                <p class="thanks-sub">
+                  <span class="sub-rule" aria-hidden="true"></span>
+                  <span>Mời đặt câu hỏi thảo luận</span>
+                  <span class="sub-rule" aria-hidden="true"></span>
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+
+      <!-- =======================================================
+           CỤM ĐIỀU HƯỚNG SIÊU TỐI GIẢN GÓC DƯỚI TRÁI (< 01 / 09 >)
+           ======================================================= -->
+      <nav id="hud-controls" class="hud-controls" aria-label="Điều hướng trang trình chiếu" data-interactive-zone="true">
+        <button type="button" id="btn-prev" class="hud-btn" title="Slide trước (←)" aria-label="Slide trước" data-interactive="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+        <span id="slide-counter" class="slide-counter" aria-live="polite">01 / 09</span>
+        <button type="button" id="btn-next" class="hud-btn" title="Slide tiếp theo (→)" aria-label="Slide tiếp theo" data-interactive="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+      </nav>
+
+      <div class="progress-track" aria-hidden="true">
+        <div id="progress-fill" class="progress-fill"></div>
+      </div>
+    </div><!-- /#stage -->
+  </div>
+
+  <script src="script.js?v=5"></script>
+</body>
+</html>
